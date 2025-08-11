@@ -1,0 +1,59 @@
+{
+  "name": "assets-ninja",
+  "version": "1.0.0",
+  "description": "An assets ninja for vscode",
+  "main": "out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "pnpm run compile && pnpm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "vscode-test"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:vue"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Assets Ninja",
+      "properties": {
+        "assets-ninja.include": {
+          "type": "array",
+          "default": [
+            "**/assets/**/*"
+          ],
+          "description": "An array of glob patterns for directories to include in scanning."
+        },
+        "assets-ninja.exclude": {
+          "type": "array",
+          "default": [
+            "**/node_modules/**",
+            "**/public/**",
+            "**/.vercel/**",
+            "**/.next/**",
+            "**/dist/**",
+            "**/output/**"
+          ],
+          "description": "An array of glob patterns for directories to exclude from scanning."
+        }
+      }
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.11.1",
+  "devDependencies": {
+    "@types/node": "^24.2.0",
+    "@types/vscode": "^1.102.0",
+    "typescript": "^5.9.2"
+  }
+}
